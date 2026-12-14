@@ -1,39 +1,4 @@
-<html>
-<body>
-<!--StartFragment--><!-- obsidian --><p><em>Versión 1.0 · diciembre 2026 · Buenas prácticas para repositorios personales y de equipo</em></p>
-<p>Esta guía está pensada para <strong>consultarse</strong>, no para leerse de corrido. Se organiza en cuatro partes según <em>cuándo</em> haces cada cosa: una vez por máquina, una vez por repositorio, cada día, y cuando algo sale mal.</p>
-<h2 data-heading="Cómo usar esta guía">Cómo usar esta guía</h2>
-<p>Cada práctica tiene un nivel para que un repo de portafolio no cargue con procesos de empresa:</p>
-
-Nivel | Cuándo aplicarlo
--- | --
-Básico | Todos los repos, incluso un portafolio
-Estándar | Proyectos que quieres mantener o mostrar con seriedad
-Avanzado | Equipos, repos con despliegues o secretos, o máximo rigor
-
-
-<p><strong>Resumen de <code>git reset</code></strong>: <code>--soft</code> conserva los cambios en staging, <code>--mixed</code> (por defecto) los deja sin preparar y <code>--hard</code> descarta cambios y commits. Prefiere <code>git revert</code> en historial público.</p>
-<hr>
-<h2 data-heading="Apéndice A. macOS: llavero para SSH">Apéndice A. macOS: llavero para SSH</h2>
-<p>Crea o edita <code>~/.ssh/config</code>:</p>
-<pre><code class="language-text">Host github.com
-  AddKeysToAgent yes
-  UseKeychain yes
-  IdentityFile ~/.ssh/id_ed25519
-</code></pre>
-<p>Y registra la clave con <code>ssh-add --apple-use-keychain ~/.ssh/id_ed25519</code>.</p>
-<h2 data-heading="Apéndice B. Fuentes oficiales y de referencia">Apéndice B. Fuentes oficiales y de referencia</h2>
-<ul>
-<li>Rulesets: <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets" class="external-link" target="_blank" rel="noopener nofollow">https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets</a></li>
-<li>Seguridad de GitHub Actions: <a href="https://docs.github.com/en/enterprise-cloud@latest/actions/reference/security/secure-use" class="external-link" target="_blank" rel="noopener nofollow">https://docs.github.com/en/enterprise-cloud@latest/actions/reference/security/secure-use</a></li>
-<li>Funciones de seguridad por plan: <a href="https://docs.github.com/en/code-security/getting-started/github-security-features" class="external-link" target="_blank" rel="noopener nofollow">https://docs.github.com/en/code-security/getting-started/github-security-features</a></li>
-<li>Políticas de PAT: <a href="https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/setting-a-personal-access-token-policy-for-your-organization" class="external-link" target="_blank" rel="noopener nofollow">https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/setting-a-personal-access-token-policy-for-your-organization</a></li>
-<li>Conventional Commits: <a href="https://conventionalcommits.org/en/v1.0.0" class="external-link" target="_blank" rel="noopener nofollow">https://conventionalcommits.org/en/v1.0.0</a></li>
-<li>Documentación de Git: <a href="https://git-scm.com/docs" class="external-link" target="_blank" rel="noopener nofollow">https://git-scm.com/docs</a></li>
-<li>Plantillas de <code>.gitignore</code>: <a href="https://github.com/github/gitignore" class="external-link" target="_blank" rel="noopener nofollow">https://github.com/github/gitignore</a></li>
-</ul><!--EndFragment-->
-</body>
-</html>*Versión 1.0 · diciembre 2026 · Buenas prácticas para repositorios personales y de equipo*
+*Versión 1.0 · diciembre 2026 · Buenas prácticas para repositorios personales y de equipo*
 
 Esta guía está pensada para **consultarse**, no para leerse de corrido. Se organiza en cuatro partes según *cuándo* haces cada cosa: una vez por máquina, una vez por repositorio, cada día, y cuando algo sale mal.
 
@@ -198,7 +163,7 @@ mi-proyecto/
 
 ### 2.2 `.gitignore` y manejo de secretos \[Básico\]
 
-- **No mantengas una tabla a mano**: parte de las plantillas oficiales del repo `github/gitignore` (GitHub las ofrece al crear el repo o buscarlas en el repo oficial [[gitignores](https://github.com/github/gitignore)](https://github.com/github/gitignore)) y añade tus reglas: `.env`, `.env.*`, `*.log`, `secrets.json`, `.DS_Store`.
+- **No mantengas una tabla a mano**: parte de las plantillas oficiales del repo `github/gitignore` (GitHub las ofrece al crear el repo o buscarlas en el repo oficial [gitignores](https://github.com/github/gitignore)) y añade tus reglas: `.env`, `.env.*`, `*.log`, `secrets.json`, `.DS_Store`.
 - Versiona un `.env.example` con los nombres de las variables y **sin valores reales**.
 - **.NET**: `appsettings.json` normalmente se versiona (sin secretos). Las credenciales van en *User Secrets* (`dotnet user-secrets`) o variables de entorno; ignora solo los archivos locales con datos propios.
 - `.gitignore` **no afecta archivos que ya están rastreados**. Para dejar de rastrear uno: `git rm --cached archivo` y haz commit.
