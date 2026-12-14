@@ -1,5 +1,3 @@
-# Repositorio template: paso a paso
-
 *Guía complementaria de la Guía Profesional de Git y GitHub · Versión 1.0 · diciembre 2026*
 
 Objetivo: crear **una sola vez** un repositorio plantilla con toda la estructura profesional (archivos base, seguridad, CI, plantillas) y poder crear cada repo nuevo con unos pocos comandos.
